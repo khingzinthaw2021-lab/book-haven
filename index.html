@@ -1,0 +1,921 @@
+
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOK HAVEN | စာအုပ်ကမ္ဘာ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">📚 BOOK HAVEN</div>
+
+    <nav>
+        <a href="#home">Home / ပင်မ</a>
+        <a href="#about">About / အကြောင်း</a>
+        <a href="#books">Books / စာအုပ်များ</a>
+        <a href="#offers">Offers / အထူးလျှော့ဈေး</a>
+        <a href="#contact">Contact / ဆက်သွယ်ရန်</a>
+    </nav>
+
+    <div class="cart">
+        🛒 <span id="cart-count">0</span>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="subtitle">WELCOME TO BOOK HAVEN</p>
+        <h1>Discover Your Next<br>Favorite Book.</h1>
+        <h2>သင့်အကြိုက်ဆုံး စာအုပ်တစ်အုပ်ကို ရှာဖွေလိုက်ပါ။</h2>
+        <p>
+            Every book is a new adventure.<br>
+            စာအုပ်တစ်အုပ်တိုင်းဟာ စွန့်စားခန်းအသစ်တစ်ခုပါ။
+        </p>
+        <a href="#books" class="btn">Explore Books / စာအုပ်များကြည့်ရန်</a>
+    </div>
+</section>
+
+<section class="about section" id="about">
+    <div class="section-title">
+        <p>OUR STORY</p>
+        <h2>About Book Haven</h2>
+        <h3>ကျွန်ုပ်တို့၏ စာအုပ်ဆိုင်အကြောင်း</h3>
+    </div>
+
+    <div class="about-content">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800" alt="Book Store">
+        </div>
+
+        <div class="about-text">
+            <h2>A Little Place for Book Lovers</h2>
+            <p>
+                BOOK HAVEN is a cozy online bookstore created for
+                people who love reading, learning and exploring new ideas.
+            </p>
+
+            <p>
+                BOOK HAVEN သည် စာဖတ်ခြင်း၊ ဗဟုသုတရှာဖွေခြင်းနှင့်
+                အတွေးအခေါ်အသစ်များကို လေ့လာလိုသူများအတွက်
+                ဖန်တီးထားသော အွန်လိုင်းစာအုပ်ဆိုင်လေးဖြစ်ပါတယ်။
+            </p>
+
+            <p>
+                We believe that books can change lives.
+                Find inspiration, knowledge and happiness through reading.
+            </p>
+
+            <p>
+                စာအုပ်တွေက လူတစ်ယောက်ရဲ့ဘဝကို ပြောင်းလဲပေးနိုင်တယ်လို့
+                ကျွန်ုပ်တို့ယုံကြည်ပါတယ်။ စာဖတ်ခြင်းမှတစ်ဆင့်
+                အသိပညာ၊ စိတ်ခွန်အားနှင့် ပျော်ရွှင်မှုတွေကို ရှာဖွေလိုက်ပါ။
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="categories section">
+    <div class="section-title">
+        <p>EXPLORE COLLECTIONS</p>
+        <h2>Book Categories</h2>
+        <h3>စာအုပ်အမျိုးအစားများ</h3>
+    </div>
+
+    <div class="category-list">
+        <button class="category-btn active" onclick="filterBooks('all',this)">All Books / အားလုံး</button>
+        <button class="category-btn" onclick="filterBooks('Romance',this)">Romance / အချစ်ဝတ္ထု</button>
+        <button class="category-btn" onclick="filterBooks('Fiction',this)">Fiction / စိတ်ကူးယဉ်</button>
+        <button class="category-btn" onclick="filterBooks('Mystery',this)">Mystery / လျှို့ဝှက်ဆန်းကြယ်</button>
+        <button class="category-btn" onclick="filterBooks('Fantasy',this)">Fantasy / စိတ်ကူးကမ္ဘာ</button>
+        <button class="category-btn" onclick="filterBooks('Self-Development',this)">Self-Development / ကိုယ်တိုင်တိုးတက်ရေး</button>
+        <button class="category-btn" onclick="filterBooks('Technology',this)">Technology / နည်းပညာ</button>
+        <button class="category-btn" onclick="filterBooks('History',this)">History / သမိုင်း</button>
+    </div>
+</section>
+
+<section class="books section" id="books">
+    <div class="section-title">
+        <p>OUR COLLECTION</p>
+        <h2>Discover Our Books</h2>
+        <h3>စိတ်ကြိုက်စာအုပ်များကို ရွေးချယ်လိုက်ပါ</h3>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search books... / စာအုပ်ရှာရန်">
+        <button onclick="searchBooks()">Search / ရှာရန်</button>
+    </div>
+
+    <div class="book-grid" id="book-list">
+
+        <div class="book-card" data-category="Romance">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="Pride and Prejudice">
+            <div class="book-info">
+                <span class="tag">Romance</span>
+                <h3>Pride and Prejudice</h3>
+                <p>Jane Austen</p>
+                <p>အချစ်နှင့် မာနတို့ကြားက စိတ်ဝင်စားဖွယ် ဇာတ်လမ်း။</p>
+                <strong>18,000 MMK</strong>
+                <button onclick="addToCart('Pride and Prejudice',18000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Fiction">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500" alt="The Alchemist">
+            <div class="book-info">
+                <span class="tag">Fiction</span>
+                <h3>The Alchemist</h3>
+                <p>Paulo Coelho</p>
+                <p>ကိုယ့်အိပ်မက်နောက်ကို လိုက်ဖို့ သင်ခန်းစာပေးတဲ့ စာအုပ်။</p>
+                <strong>15,000 MMK</strong>
+                <button onclick="addToCart('The Alchemist',15000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Mystery">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500" alt="Sherlock Holmes">
+            <div class="book-info">
+                <span class="tag">Mystery</span>
+                <h3>Sherlock Holmes</h3>
+                <p>Arthur Conan Doyle</p>
+                <p>စိတ်လှုပ်ရှားဖွယ် လျှို့ဝှက်မှုများကို ဖော်ထုတ်ခြင်း။</p>
+                <strong>20,000 MMK</strong>
+                <button onclick="addToCart('Sherlock Holmes',20000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Fantasy">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500" alt="Harry Potter">
+            <div class="book-info">
+                <span class="tag">Fantasy</span>
+                <h3>Harry Potter</h3>
+                <p>J.K. Rowling</p>
+                <p>မှော်ပညာကမ္ဘာထဲက စိတ်ဝင်စားဖွယ် စွန့်စားခန်း။</p>
+                <strong>25,000 MMK</strong>
+                <button onclick="addToCart('Harry Potter',25000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Self-Development">
+            <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500" alt="Atomic Habits">
+            <div class="book-info">
+                <span class="tag">Self-Development</span>
+                <h3>Atomic Habits</h3>
+                <p>James Clear</p>
+                <p>အလေ့အကျင့်ကောင်းများဖြင့် ဘဝကို တိုးတက်စေခြင်း။</p>
+                <strong>22,000 MMK</strong>
+                <button onclick="addToCart('Atomic Habits',22000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Technology">
+            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500" alt="Technology">
+            <div class="book-info">
+                <span class="tag">Technology</span>
+                <h3>Technology Today</h3>
+                <p>Various Authors</p>
+                <p>ခေတ်သစ်နည်းပညာများနှင့် အနာဂတ်ကမ္ဘာ။</p>
+                <strong>19,000 MMK</strong>
+                <button onclick="addToCart('Technology Today',19000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="History">
+            <img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=500" alt="History">
+            <div class="book-info">
+                <span class="tag">History</span>
+                <h3>A Brief History of Time</h3>
+                <p>Stephen Hawking</p>
+                <p>စကြဝဠာနှင့် အချိန်အကြောင်း လေ့လာနိုင်သော စာအုပ်။</p>
+                <strong>24,000 MMK</strong>
+                <button onclick="addToCart('A Brief History of Time',24000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Fiction">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500" alt="Little Prince">
+            <div class="book-info">
+                <span class="tag">Fiction</span>
+                <h3>The Little Prince</h3>
+                <p>Antoine de Saint-Exupéry</p>
+                <p>ဘဝ၊ ချစ်ခြင်းမေတ္တာနှင့် ခင်မင်မှုအကြောင်း။</p>
+                <strong>16,000 MMK</strong>
+                <button onclick="addToCart('The Little Prince',16000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Romance">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500" alt="Romance">
+            <div class="book-info">
+                <span class="tag">Romance</span>
+                <h3>Me Before You</h3>
+                <p>Jojo Moyes</p>
+                <p>ဘဝနှင့် ချစ်ခြင်းမေတ္တာတို့အကြောင်း ရင်ထဲထိစေမည့် ဇာတ်လမ်း။</p>
+                <strong>21,000 MMK</strong>
+                <button onclick="addToCart('Me Before You',21000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="Self-Development">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500" alt="Mindset">
+            <div class="book-info">
+                <span class="tag">Self-Development</span>
+                <h3>Mindset</h3>
+                <p>Carol S. Dweck</p>
+                <p>အောင်မြင်မှုအတွက် မှန်ကန်သော အတွေးအခေါ်များ။</p>
+                <strong>23,000 MMK</strong>
+                <button onclick="addToCart('Mindset',23000)">Add to Cart / ဝယ်ယူရန်</button>
+            </div>
+        </div>
+
+    </div>
+    <p id="no-results" style="display:none;text-align:center;">No books found. / စာအုပ်မတွေ့ပါ။</p>
+</section>
+
+<section class="offers section" id="offers">
+    <div class="offer-content">
+        <p>SPECIAL PROMOTION</p>
+        <h2>Read More, Pay Less!</h2>
+        <h3>စာများများဖတ်၊ ဈေးသက်သာသက်သာ ဝယ်ယူပါ။</h3>
+        <p>Enjoy special discounts on selected books.</p>
+        <p>ရွေးချယ်ထားသော စာအုပ်များကို အထူးဈေးနှုန်းဖြင့် ဝယ်ယူနိုင်ပါပြီ။</p>
+        <h2>10% OFF</h2>
+        <a href="#books" class="btn">Shop Now / ယခုပဲဝယ်ယူပါ</a>
+    </div>
+</section>
+
+<section class="contact section" id="contact">
+    <div class="section-title">
+        <p>GET IN TOUCH</p>
+        <h2>Contact Us</h2>
+        <h3>ကျွန်ုပ်တို့ထံ ဆက်သွယ်ရန်</h3>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>BOOK HAVEN</h2>
+            <p>📍 Address: Myanmar</p>
+            <p>📞 Phone: 09-123456789</p>
+            <p>📧 Email: bookhaven@example.com</p>
+            <p>📱 Facebook: BOOK HAVEN</p>
+            <p>📚 We are always happy to help you!</p>
+            <p>စာအုပ်ချစ်သူများကို ကူညီပေးဖို့ အမြဲအသင့်ရှိနေပါတယ်။</p>
+        </div>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name / အမည်" required>
+            <input type="email" id="email" placeholder="Your Email / အီးမေးလ်" required>
+            <input type="text" id="subject" placeholder="Subject / အကြောင်းအရာ" required>
+            <textarea id="message" placeholder="Your Message / စာတိုရေးရန်" required></textarea>
+            <button type="submit">Send Message / ပေးပို့ရန်</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h2>📚 BOOK HAVEN</h2>
+    <p>A little place for people who love books.</p>
+    <p>စာအုပ်ချစ်သူများအတွက် နွေးထွေးသောနေရာလေး။</p>
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#books">Books</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <p class="copyright">© 2026 BOOK HAVEN. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+```
+
+### 2. style.css
+
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', 'Noto Sans Myanmar', sans-serif;
+    background: #faf7f1;
+    color: #44352b;
+    line-height: 1.7;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    color: #76533b;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514236;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #b17b4b;
+}
+
+.cart {
+    background: #76533b;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 25px;
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+        linear-gradient(rgba(38,29,22,0.65),rgba(38,29,22,0.65)),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600') center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #e6c39e;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.hero-content > p:not(.subtitle) {
+    margin-bottom: 30px;
+    color: #eee2d6;
+}
+
+.btn {
+    display: inline-block;
+    background: #b17b4b;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #8c5c36;
+    transform: translateY(-3px);
+}
+.section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title > p {
+    color: #b17b4b;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin: 8px 0;
+    color: #594331;
+}
+
+.section-title h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-text h2 {
+    margin-bottom: 20px;
+    color: #76533b;
+}
+
+.about-text p {
+    margin-bottom: 17px;
+    color: #6b6259;
+}
+
+.categories {
+    background: #f1e9dc;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 10px 18px;
+    border: 1px solid #a98b6c;
+    background: transparent;
+    color: #76533b;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #76533b;
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #d8c7b4;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-box button,
+.contact form button {
+    border: none;
+    background: #76533b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.book-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 18px;
+}
+
+.tag {
+    display: inline-block;
+    background: #f0e5d6;
+    color: #76533b;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.book-info h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.book-info p {
+    color: #81766b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.book-info strong {
+    display: block;
+    color: #a46b3e;
+    margin: 12px 0;
+}
+
+.book-info button {
+    width: 100%;
+    padding: 10px;
+    background: #76533b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.book-info button:hover {
+    background: #b17b4b;
+}
+
+.offers {
+    background:
+        linear-gradient(rgba(56,39,26,0.82),rgba(56,39,26,0.82)),
+        url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1500') center/cover;
+    text-align: center;
+    color: white;
+}
+
+.offer-content > p:first-child {
+    color: #e6c39e;
+    letter-spacing: 3px;
+}
+
+.offer-content h2 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.offer-content h3 {
+    margin-bottom: 15px;
+}
+
+.offer-content > p {
+    margin-bottom: 10px;
+}
+
+.offer-content .btn {
+    margin-top: 20px;
+}
+
+.contact {
+    background: #f1e9dc;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.contact-info {
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+}
+
+.contact-info h2 {
+    color: #76533b;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin: 15px 0;
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact form input,
+.contact form textarea {
+    padding: 14px;
+    border: 1px solid #d8c7b4;
+    border-radius: 5px;
+    font-family: inherit;
+    outline: none;
+}
+
+.contact form textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+.contact form button {
+    padding: 14px;
+}
+
+footer {
+    background: #38291f;
+    color: #eee2d6;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #e6c39e;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #b9a99a;
+}
+
+@media (max-width: 1000px) {
+    .book-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 5px 0;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .about-content,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: 450px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .offer-content h2 {
+        font-size: 30px;
+    }
+}
+```
+
+### 3. script.js
+
+```javascript
+// SHOPPING CART
+
+let cart = [];
+let cartCount = 0;
+
+function addToCart(name, price) {
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    cartCount++;
+
+    document.getElementById("cart-count").textContent = cartCount;
+
+    alert(
+        name + " ကို Shopping Cart ထဲသို့ ထည့်ပြီးပါပြီ။\n" +
+        "Added to Cart Successfully!"
+    );
+}
+
+
+// FILTER BOOKS BY CATEGORY
+
+function filterBooks(category, button) {
+
+    let books = document.querySelectorAll(".book-card");
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    books.forEach(book => {
+
+        let bookCategory = book.dataset.category;
+
+        if (category === "all" || bookCategory === category) {
+            book.style.display = "block";
+        } else {
+            book.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("no-results").style.display = "none";
+}
+
+
+// SEARCH BOOKS
+
+function searchBooks() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let books = document.querySelectorAll(".book-card");
+
+    let found = false;
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    books.forEach(book => {
+
+        let text = book.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            book.style.display = "block";
+            found = true;
+        } else {
+            book.style.display = "none";
+        }
+
+    });
+    document.getElementById("no-results").style.display =
+        found ? "none" : "block";
+}
+
+
+// SEARCH WHEN PRESSING ENTER
+
+document.getElementById("searchInput").addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        searchBooks();
+    }
+
+});
+
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + name + "!\n" +
+        "Your message has been received.\n" +
+        "ကျွန်ုပ်တို့ထံ ဆက်သွယ်ပေးသည့်အတွက် ကျေးဇူးတင်ပါတယ်။"
+    );
+
+    this.reset();
+
+});
+
+
+// CART DETAILS
+
+document.querySelector(".cart").addEventListener("click", function() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!\nShopping Cart ထဲတွင် စာအုပ်မရှိသေးပါ။");
+
+        return;
+    }
+
+    let message = "YOUR SHOPPING CART\n\n";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        message +=
+            (index + 1) + ". " +
+            item.name + " - " +
+            item.price.toLocaleString() +
+            " MMK\n";
+
+        total += item.price;
+
+    });
+
+    message +=
+        "\nTotal: " +
+        total.toLocaleString() +
+        " MMK";
+
+    alert(message);
+
+});
+```
